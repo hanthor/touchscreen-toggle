@@ -10,9 +10,26 @@ tagged `ID_INPUT_TOUCHSCREEN=1` by udev and uses each kernel input device's
 touchpad. A clear “Unavailable” state is shown on kernels or devices that do not
 provide that interface.
 
+## Prerequisites
+
+- GNOME Shell 50 on Wayland (`extension/metadata.json` declares only shell
+  version 50).
+- `git`, to fetch the source.
+- `sudo`: `install.sh` and `uninstall.sh` use it to write the helper to
+  `/usr/local/libexec` and the policy to `/usr/share/polkit-1/actions`.
+- PolicyKit with `pkexec`: the extension runs the helper through `pkexec`, and
+  the installed policy is what lets the active local session do so.
+- `udevadm`, from udev (part of systemd): the helper uses it to find devices
+  tagged `ID_INPUT_TOUCHSCREEN=1`.
+- The `gnome-extensions` command, shipped with GNOME Shell: used to enable the
+  extension (and by `uninstall.sh` to disable it).
+- A touchscreen whose kernel input device exposes the `inhibited` attribute;
+  otherwise the toggle reports "Unavailable".
+
 ## Install
 
 ```sh
+git clone https://github.com/hanthor/touchscreen-toggle ~/touchscreen-toggle
 cd ~/touchscreen-toggle
 chmod +x install.sh uninstall.sh gnome-touchscreen-toggle
 ./install.sh
@@ -49,7 +66,12 @@ cd ~/touchscreen-toggle
 
 ```sh
 sh tests/test-helper.sh
+sh tests/test-install.sh
 ```
 
-Runs the helper against a fake sysfs tree and a stub `udevadm`, so it needs no
-touchscreen and changes nothing on the host.
+`test-helper.sh` runs the helper against a fake sysfs tree and a stub
+`udevadm`. `test-install.sh` runs `install.sh` and `uninstall.sh` with `HOME`
+pointing at a temporary directory and stub `sudo` and `gnome-extensions`
+commands. Neither needs a touchscreen or changes anything on the host. CI runs
+both on every push to `main` and on pull requests
+(`.github/workflows/test.yml`).
