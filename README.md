@@ -76,5 +76,5 @@ pointing at a temporary directory and stub `sudo` and `gnome-extensions`
 commands. Neither needs a touchscreen or changes anything on the host.
 `extension.test.mjs` needs Node 20.6 or newer; it imports `extension/extension.js`
 with the GNOME Shell modules stubbed and drives the toggle against a scripted
-helper. CI runs the two shell scripts on every push to `main` and on pull
+helper. CI runs all three on every push to `main` and on pull
 requests (`.github/workflows/test.yml`).

@@ -17,3 +17,4 @@ jobs:
           persist-credentials: false
       - run: sh tests/test-helper.sh
       - run: sh tests/test-install.sh
+      - run: node --test tests/extension.test.mjs
