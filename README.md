@@ -67,11 +67,14 @@ cd ~/touchscreen-toggle
 ```sh
 sh tests/test-helper.sh
 sh tests/test-install.sh
+node --test tests/extension.test.mjs
 ```
 
 `test-helper.sh` runs the helper against a fake sysfs tree and a stub
 `udevadm`. `test-install.sh` runs `install.sh` and `uninstall.sh` with `HOME`
 pointing at a temporary directory and stub `sudo` and `gnome-extensions`
-commands. Neither needs a touchscreen or changes anything on the host. CI runs
-both on every push to `main` and on pull requests
-(`.github/workflows/test.yml`).
+commands. Neither needs a touchscreen or changes anything on the host.
+`extension.test.mjs` needs Node 20.6 or newer; it imports `extension/extension.js`
+with the GNOME Shell modules stubbed and drives the toggle against a scripted
+helper. CI runs the two shell scripts on every push to `main` and on pull
+requests (`.github/workflows/test.yml`).
